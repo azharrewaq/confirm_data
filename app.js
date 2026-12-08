@@ -1,4 +1,4 @@
-// ================= Ù…Ù†Ø·Ù‚ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ (ÙˆØ§Ø¬Ù‡Ø© GitHub Pages) =================
+ï»¿// ================= Ù…Ù†Ø·Ù‚ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ (ÙˆØ§Ø¬Ù‡Ø© GitHub Pages) =================
 const STATE = {
   token: localStorage.getItem('portal_token') || '',
   user: null,
@@ -29,7 +29,8 @@ async function api(action, params = {}) {
     setLoading(false);
   }
 }
-// ============== æÇÌåÇÊ ÇáãÓÊÎÏã ==============
+
+// ============== ÙˆØ§Ø¬Ù‡Ø§Øª Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù… ==============
 function setLoading(show) {
   document.getElementById('loader').style.display = show ? 'flex' : 'none';
 }
@@ -41,7 +42,7 @@ function showToast(msg, type = '') {
   setTimeout(() => t.style.display = 'none', 3500);
 }
 
-// ============== ÊÓÌíá ÇáÏÎæá ==============
+// ============== ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ ==============
 async function handleLogin(e) {
   e.preventDefault();
   const user = document.getElementById('loginUser').value;
@@ -56,7 +57,7 @@ async function handleLogin(e) {
   } catch (err) { }
 }
 
-// ============== ÊÓÌíá ÇáÎÑæÌ ==============
+// ============== ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬ ==============
 function logout() {
   STATE.token = '';
   STATE.user = null;
@@ -65,7 +66,7 @@ function logout() {
   renderPage('login');
 }
 
-// ============== ÊæÌíå ÇáÕİÍÇÊ ==============
+// ============== ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„ØµÙØ­Ø§Øª ==============
 function renderPage(page) {
   STATE.page = page;
   const main = document.getElementById('app');
@@ -77,15 +78,15 @@ function renderPage(page) {
   let html = '';
   switch (page) {
     case 'login': html = loginScreen(); break;
-    case 'dashboard': title.textContent = 'áæÍÉ ÇáÊÍßã'; html = dashboardScreen(); break;
-    case 'search': title.textContent = 'ÇáÈÍË Úä ÈíÇäÇÊ'; html = searchScreen(); break;
-    case 'requests': title.textContent = 'ØáÈÇÊí'; html = myRequestsScreen(); break;
-    case 'notifications': title.textContent = 'ÇáÅÔÚÇÑÇÊ'; html = notificationsScreen(); break;
-    case 'adminUsers': title.textContent = 'ÅÏÇÑÉ ÇáãÓÊÎÏãíä'; html = adminUsersScreen(); break;
-    case 'adminRequests': title.textContent = 'ÅÏÇÑÉ ÇáØáÈÇÊ'; html = adminRequestsScreen(); break;
-    case 'adminImport': title.textContent = 'ÊÍÏíË ÇáÈíÇäÇÊ (ÅßÓá)'; html = adminImportScreen(); break;
-    case 'adminSettings': title.textContent = 'ÇáÅÚÏÇÏÇÊ'; html = adminSettingsScreen(); break;
-    default: html = '<div class="card">ÇáÕİÍÉ ÛíÑ ãæÌæÏÉ</div>';
+    case 'dashboard': title.textContent = 'Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…'; html = dashboardScreen(); break;
+    case 'search': title.textContent = 'Ø§Ù„Ø¨Ø­Ø« Ø¹Ù† Ø¨ÙŠØ§Ù†Ø§Øª'; html = searchScreen(); break;
+    case 'requests': title.textContent = 'Ø·Ù„Ø¨Ø§ØªÙŠ'; html = myRequestsScreen(); break;
+    case 'notifications': title.textContent = 'Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª'; html = notificationsScreen(); break;
+    case 'adminUsers': title.textContent = 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ†'; html = adminUsersScreen(); break;
+    case 'adminRequests': title.textContent = 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø·Ù„Ø¨Ø§Øª'; html = adminRequestsScreen(); break;
+    case 'adminImport': title.textContent = 'ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª (Ø¥ÙƒØ³Ù„)'; html = adminImportScreen(); break;
+    case 'adminSettings': title.textContent = 'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª'; html = adminSettingsScreen(); break;
+    default: html = '<div class="card">Ø§Ù„ØµÙØ­Ø© ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯Ø©</div>';
   }
   main.innerHTML = html;
   if (page !== 'login') setupPageScripts(page);
@@ -95,107 +96,107 @@ function navigate(page) {
   renderPage(page);
 }
 
-// ============== ÔÇÔÉ ÊÓÌíá ÇáÏÎæá ==============
+// ============== Ø´Ø§Ø´Ø© ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ ==============
 function loginScreen() {
-  return 
+  return `
     <div class="login-box">
-      <h2>ÊÓÌíá ÇáÏÎæá</h2>
+      <h2>ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„</h2>
       <form onsubmit="handleLogin(event)">
-        <div class="form-group"><label>ÇÓã ÇáãÓÊÎÏã</label><input type="text" id="loginUser" placeholder="admin" required></div>
-        <div class="form-group"><label>ßáãÉ ÇáãÑæÑ</label><input type="password" id="loginPass" placeholder="Admin@1234" required></div>
-        <button type="submit" class="btn btn-primary" style="width:100%">ÏÎæá</button>
+        <div class="form-group"><label>Ø§Ø³Ù… Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…</label><input type="text" id="loginUser" placeholder="admin" required></div>
+        <div class="form-group"><label>ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±</label><input type="password" id="loginPass" placeholder="Admin@1234" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Ø¯Ø®ÙˆÙ„</button>
       </form>
-      <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:#666;">ÇáÅÕÏÇÑ  - </p>
+      <p style="text-align:center; margin-top:16px; font-size:0.85rem; color:#666;">Ø§Ù„Ø¥ØµØ¯Ø§Ø± ${CONFIG.VERSION} - ${CONFIG.APP_ORG}</p>
     </div>
-  ;
+  `;
 }
 
-// ============== áæÍÉ ÇáÊÍßã ==============
+// ============== Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… ==============
 async function dashboardScreen() {
   try {
     const stats = await api('apiAdminStats');
-    return 
+    return `
       <div class="stats-grid">
-        <div class="stat-card"><div class="value"></div><div class="label">ÅÌãÇáí ÇáØáÈÇÊ</div></div>
-        <div class="stat-card"><div class="value" style="color:#fbbc05"></div><div class="label">ØáÈÇÊ ŞíÏ ÇáÇäÊÙÇÑ</div></div>
-        <div class="stat-card"><div class="value"></div><div class="label">ÅÌãÇáí ÇáãÓÊÎÏãíä</div></div>
-        <div class="stat-card"><div class="value" style="color:#34a853"></div><div class="label">ØáÈÇÊ Çáíæã</div></div>
+        <div class="stat-card"><div class="value">${stats.totalRequests||0}</div><div class="label">Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø·Ù„Ø¨Ø§Øª</div></div>
+        <div class="stat-card"><div class="value" style="color:#fbbc05">${stats.pendingRequests||0}</div><div class="label">Ø·Ù„Ø¨Ø§Øª Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±</div></div>
+        <div class="stat-card"><div class="value">${stats.totalUsers||0}</div><div class="label">Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ†</div></div>
+        <div class="stat-card"><div class="value" style="color:#34a853">${stats.todayRequests||0}</div><div class="label">Ø·Ù„Ø¨Ø§Øª Ø§Ù„ÙŠÙˆÙ…</div></div>
       </div>
-      <div class="card"><h3>ãÑÍÈÇğ </h3><p>ÇÎÊÑ ÕİÍÉ ãä ÇáŞÇÆãÉ ÇáÌÇäÈíÉ ááÈÏÁ.</p></div>
-    ;
-  } catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáÅÍÕÇÆíÇÊ</div>'; }
+      <div class="card"><h3>Ù…Ø±Ø­Ø¨Ø§Ù‹ ${STATE.user.name||STATE.user.username}</h3><p>Ø§Ø®ØªØ± ØµÙØ­Ø© Ù…Ù† Ø§Ù„Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠØ© Ù„Ù„Ø¨Ø¯Ø¡.</p></div>
+    `;
+  } catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª</div>'; }
 }
 
-// ============== ÇáÈÍË ==============
+// ============== Ø§Ù„Ø¨Ø­Ø« ==============
 async function searchScreen() {
-  return <div class="card"><input type="text" id="searchInput" placeholder="ÇÈÍË ÈÑŞã ÇáØáÈ Ãæ ÇáäæÚ..." class="form-group" style="margin-bottom:12px;width:100%;padding:10px;"><button class="btn btn-primary" onclick="doSearch()">ÈÍË</button><div id="searchResults"></div></div>;
+  return `<div class="card"><input type="text" id="searchInput" placeholder="Ø§Ø¨Ø­Ø« Ø¨Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨ Ø£Ùˆ Ø§Ù„Ù†ÙˆØ¹..." class="form-group" style="margin-bottom:12px;width:100%;padding:10px;"><button class="btn btn-primary" onclick="doSearch()">Ø¨Ø­Ø«</button><div id="searchResults"></div></div>`;
 }
 async function doSearch() {
   const q = document.getElementById('searchInput').value;
-  if(!q) return showToast('ÃÏÎá ßáãÉ ÈÍË','error');
+  if(!q) return showToast('Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø¨Ø­Ø«','error');
   try {
     const data = await api('apiSearch', { query: q });
-    const items = (data.results||[]).map(r => <tr><td></td><td></td><td><span class="badge badge-"></span></td><td></td></tr>).join('');
-    document.getElementById('searchResults').innerHTML = <table><thead><tr><th>ÇáÑŞã</th><th>ÇáäæÚ</th><th>ÇáÍÇáÉ</th><th>ÇáÊİÇÕíá</th></tr></thead><tbody></tbody></table>;
-  } catch(e){ showToast('ÎØÃ İí ÇáÈÍË','error'); }
+    const items = (data.results||[]).map(r => `<tr><td>${r.id||'-'}</td><td>${r.type||'-'}</td><td><span class="badge badge-${r.status.includes('pending')?'pending':r.status.includes('approve')?'approved':'rejected'}">${r.status}</span></td><td>${r.details||'-'}</td></tr>`).join('');
+    document.getElementById('searchResults').innerHTML = `<table><thead><tr><th>Ø§Ù„Ø±Ù‚Ù…</th><th>Ø§Ù„Ù†ÙˆØ¹</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th>Ø§Ù„ØªÙØ§ØµÙŠÙ„</th></tr></thead><tbody>${items}</tbody></table>`;
+  } catch(e){ showToast('Ø®Ø·Ø£ ÙÙŠ Ø§Ù„Ø¨Ø­Ø«','error'); }
 }
 
-// ============== ØáÈÇÊí ==============
+// ============== Ø·Ù„Ø¨Ø§ØªÙŠ ==============
 async function myRequestsScreen() {
   try {
     const data = await api('apiMyRequests');
-    const rows = (data.requests||[]).map(r => <tr><td></td><td></td><td><span class="badge badge-"></span></td><td></td></tr>).join('');
-    return <div class="card"><h3>ØáÈÇÊß</h3><div class="table-wrap"><table><thead><tr><th>ÑŞã ÇáØáÈ</th><th>ÇáäæÚ</th><th>ÇáÍÇáÉ</th><th>ÇáÊÇÑíÎ</th></tr></thead><tbody></tbody></table></div></div>;
-  } catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáØáÈÇÊ</div>'; }
+    const rows = (data.requests||[]).map(r => `<tr><td>${r.id}</td><td>${r.type}</td><td><span class="badge badge-${r.status.includes('pending')?'pending':r.status.includes('approve')?'approved':'rejected'}">${r.status}</span></td><td>${r.date||'-'}</td></tr>`).join('');
+    return `<div class="card"><h3>Ø·Ù„Ø¨Ø§ØªÙƒ</h3><div class="table-wrap"><table><thead><tr><th>Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨</th><th>Ø§Ù„Ù†ÙˆØ¹</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  } catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨Ø§Øª</div>'; }
 }
 
-// ============== ÇáÅÔÚÇÑÇÊ ==============
+// ============== Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª ==============
 async function notificationsScreen() {
   try {
     const data = await api('apiNotifications');
-    const rows = (data.notifications||[]).map(n => <tr><td></td><td></td><td></td></tr>).join('');
-    return <div class="card"><h3>ÇáÅÔÚÇÑÇÊ</h3><div class="table-wrap"><table><thead><tr><th>ÇáÑÓÇáÉ</th><th>ÇáÊÇÑíÎ</th><th>ÇáÍÇáÉ</th></tr></thead><tbody></tbody></table></div></div>;
-  } catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáÅÔÚÇÑÇÊ</div>'; }
+    const rows = (data.notifications||[]).map(n => `<tr><td>${n.message}</td><td>${n.date||'-'}</td><td>${n.read==='true'?'Ù…Ù‚Ø±Ø¤':'ØºÙŠØ± Ù…Ù‚Ø±ÙˆØ¡'}</td></tr>`).join('');
+    return `<div class="card"><h3>Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª</h3><div class="table-wrap"><table><thead><tr><th>Ø§Ù„Ø±Ø³Ø§Ù„Ø©</th><th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  } catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª</div>'; }
 }
 
-// ============== ÅÏÇÑÉ ÇáãÓÊÎÏãíä ==============
+// ============== Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† ==============
 async function adminUsersScreen() {
   try {
     const data = await api('apiAdminUsers');
-    const rows = (data.users||[]).map(u => <tr><td></td><td></td><td></td><td><span class="badge badge-"></span></td></tr>).join('');
-    return <div class="card"><h3>ÇáãÓÊÎÏãæä</h3><div class="table-wrap"><table><thead><tr><th>ÇÓã ÇáãÓÊÎÏã</th><th>ÇáÏæÑ</th><th>ÇáÇÓã ÇáßÇãá</th><th>ÇáÍÇáÉ</th></tr></thead><tbody></tbody></table></div></div>;
-  } catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáãÓÊÎÏãíä</div>'; }
+    const rows = (data.users||[]).map(u => `<tr><td>${u.username}</td><td>${u.role}</td><td>${u.name}</td><td><span class="badge badge-${u.status==='ÙØ¹Ø§Ù„'?'approved':'rejected'}">${u.status}</span></td></tr>`).join('');
+    return `<div class="card"><h3>Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙˆÙ†</h3><div class="table-wrap"><table><thead><tr><th>Ø§Ø³Ù… Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…</th><th>Ø§Ù„Ø¯ÙˆØ±</th><th>Ø§Ù„Ø§Ø³Ù… Ø§Ù„ÙƒØ§Ù…Ù„</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  } catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ†</div>'; }
 }
 
-// ============== ÅÏÇÑÉ ÇáØáÈÇÊ ==============
+// ============== Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø·Ù„Ø¨Ø§Øª ==============
 async function adminRequestsScreen() {
   try {
     const data = await api('apiAdminRequests');
-    const rows = (data.requests||[]).map(r => <tr><td></td><td></td><td><span class="badge badge-"></span></td><td></td><td></td><td><select onchange="updateRequestStatus('',this.value)"><option value="ŞíÏ ÇáÇäÊÙÇÑ" >ŞíÏ ÇáÇäÊÙÇÑ</option><option value="Êã ÇáãæÇİŞÉ" >Êã ÇáãæÇİŞÉ</option><option value="ãÑİæÖ" >ãÑİæÖ</option></select></td></tr>).join('');
-    return <div class="card"><h3>ÅÏÇÑÉ ÇáØáÈÇÊ</h3><div class="table-wrap"><table><thead><tr><th>ÇáÑŞã</th><th>ÇáäæÚ</th><th>ÇáÍÇáÉ</th><th>ÇáÊÇÑíÎ</th><th>ÇáãÓÊÎÏã</th><th>ÅÌÑÇÁ</th></tr></thead><tbody></tbody></table></div></div>;
-  } catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáØáÈÇÊ</div>'; }
+    const rows = (data.requests||[]).map(r => `<tr><td>${r.id}</td><td>${r.type}</td><td><span class="badge badge-${r.status.includes('pending')?'pending':r.status.includes('approve')?'approved':'rejected'}">${r.status}</span></td><td>${r.date||'-'}</td><td>${r.user||'-'}</td><td><select onchange="updateRequestStatus('${r.id}',this.value)"><option value="Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±" ${r.status==='Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±'?'selected':''}>Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±</option><option value="ØªÙ… Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø©" ${r.status==='ØªÙ… Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø©'?'selected':''}>ØªÙ… Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø©</option><option value="Ù…Ø±ÙÙˆØ¶" ${r.status==='Ù…Ø±ÙÙˆØ¶'?'selected':''}>Ù…Ø±ÙÙˆØ¶</option></select></td></tr>`).join('');
+    return `<div class="card"><h3>Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø·Ù„Ø¨Ø§Øª</h3><div class="table-wrap"><table><thead><tr><th>Ø§Ù„Ø±Ù‚Ù…</th><th>Ø§Ù„Ù†ÙˆØ¹</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th><th>Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…</th><th>Ø¥Ø¬Ø±Ø§Ø¡</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  } catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨Ø§Øª</div>'; }
 }
-async function updateRequestStatus(id,status){ await api('apiUpdateRequestStatus',{id,status}); showToast('Êã ÇáÊÍÏíË','success'); renderPage('adminRequests'); }
+async function updateRequestStatus(id,status){ await api('apiUpdateRequestStatus',{id,status}); showToast('ØªÙ… Ø§Ù„ØªØ­Ø¯ÙŠØ«','success'); renderPage('adminRequests'); }
 
-// ============== ÇÓÊíÑÇÏ ÇáÈíÇäÇÊ ==============
+// ============== Ø§Ø³ØªÙŠØ±Ø§Ø¯ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ==============
 function adminImportScreen(){
-  return <div class="card"><h3>ÊÍÏíË ÇáÈíÇäÇÊ (ÅßÓá)</h3><p>ÇáÕíÛÉ ÇáãØáæÈÉ (JSON):</p><textarea id="importData" rows="5" style="width:100%;margin:10px 0;padding:10px;border:1px solid #ccc;border-radius:6px;" placeholder='[["REQ-001","äæÚ","ŞíÏ ÇáÇäÊÙÇÑ","ÇáÊÇÑíÎ","ÇáÊİÇÕíá","ÇáãÓÊÎÏã"]]'></textarea><button class="btn btn-success" onclick="doImport()">ÇÓÊíÑÇÏ</button></div>;
+  return `<div class="card"><h3>ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª (Ø¥ÙƒØ³Ù„)</h3><p>Ø§Ù„ØµÙŠØºØ© Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø© (JSON):</p><textarea id="importData" rows="5" style="width:100%;margin:10px 0;padding:10px;border:1px solid #ccc;border-radius:6px;" placeholder='[["REQ-001","Ù†ÙˆØ¹","Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±","Ø§Ù„ØªØ§Ø±ÙŠØ®","Ø§Ù„ØªÙØ§ØµÙŠÙ„","Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…"]]'></textarea><button class="btn btn-success" onclick="doImport()">Ø§Ø³ØªÙŠØ±Ø§Ø¯</button></div>`;
 }
 async function doImport(){
-  try { const rows = JSON.parse(document.getElementById('importData').value); await api('apiImport',{rows}); showToast('Êã ÇáÇÓÊíÑÇÏ','success'); } catch(e){ showToast('ÕíÛÉ ÛíÑ ÕÇáÍÉ','error'); }
+  try { const rows = JSON.parse(document.getElementById('importData').value); await api('apiImport',{rows}); showToast('ØªÙ… Ø§Ù„Ø§Ø³ØªÙŠØ±Ø§Ø¯','success'); } catch(e){ showToast('ØµÙŠØºØ© ØºÙŠØ± ØµØ§Ù„Ø­Ø©','error'); }
 }
 
-// ============== ÇáÅÚÏÇÏÇÊ ==============
+// ============== Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ==============
 async function adminSettingsScreen(){
-  try { const data = await api('apiSettings'); return <div class="card"><h3>ÇáÅÚÏÇÏÇÊ</h3><div class="form-group"><label>ÇÓã ÇáÊØÈíŞ</label><input value="" disabled></div><p>ÇáÅÕÏÇÑ: </p></div>; }
-  catch(e){ return '<div class="card">ÊÚĞÑ ÊÍãíá ÇáÅÚÏÇÏÇÊ</div>'; }
+  try { const data = await api('apiSettings'); return `<div class="card"><h3>Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</h3><div class="form-group"><label>Ø§Ø³Ù… Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</label><input value="${data.appName||CONFIG.APP_NAME}" disabled></div><p>Ø§Ù„Ø¥ØµØ¯Ø§Ø±: ${CONFIG.VERSION}</p></div>`; }
+  catch(e){ return '<div class="card">ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</div>'; }
 }
 function setupPageScripts(page){}
 
-// ============== ÇáÃÍÏÇË ==============
+// ============== Ø§Ù„Ø£Ø­Ø¯Ø§Ø« ==============
 document.getElementById('menuToggle')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.toggle('open');});
 
-// ============== ÈÏÁ ÇáÊÔÛíá ==============
+// ============== Ø¨Ø¯Ø¡ Ø§Ù„ØªØ´ØºÙŠÙ„ ==============
 window.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.sidebar li').forEach(li=>{li.addEventListener('click',()=>navigate(li.dataset.page));});
   renderPage(STATE.token?'dashboard':'login');
