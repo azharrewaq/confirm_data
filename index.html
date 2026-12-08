@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الطلاب - واجهة GitHub Pages</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- شريط التنقل العلوي -->
+<div class="topbar">
+  <div class="brand">🎓 <span id="appTitle">بوابة الطلاب</span></div>
+  <div class="user-info" id="userInfo">زائر</div>
+</div>
+
+<!-- زر opening القائمة على الجوال -->
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<!-- القائمة الجانبية -->
+<nav class="sidebar" id="sidebar">
+  <ul>
+    <li data-page="dashboard" id="navDashboard">📊 لوحة التحكم</li>
+    <li data-page="search" id="navSearch">🔍 البحث عن بيانات</li>
+    <li data-page="requests" id="navRequests">📋 طلباتي</li>
+    <li data-page="notifications" id="navNotifications">🔔 الإشعارات</li>
+    <li data-page="adminUsers" class="admin-only" id="navAdminUsers">👥 إدارة المستخدمين</li>
+    <li data-page="adminRequests" class="admin-only" id="navAdminRequests">📥 إدارة الطلبات</li>
+    <li data-page="adminImport" class="admin-only" id="navAdminImport">📥 تحديث البيانات (إكسل)</li>
+    <li data-page="adminSettings" class="admin-only" id="navAdminSettings">⚙️ الإعدادات</li>
+    <li style="color:#ea4335; cursor:pointer;" onclick="logout()">🚪 تسجيل الخروج</li>
+  </ul>
+</nav>
+
+<!-- المحتوى الرئيسي -->
+<main class="main">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <h2 id="pageTitle">لوحة التحكم</h2>
+    <button class="btn btn-outline" onclick="logout()" style="display:none;" id="btnLogout">تسجيل الخروج</button>
+  </div>
+  <div id="app"></div>
+</main>
+
+<!-- شاشة تسجيل الدخول تظهر داخل #app عند الحاجة -->
+
+<!-- إعدادات API -->
+<script src="config.js"></script>
+<!-- منطق التطبيق -->
+<script src="app.js"></script>
+
+<!-- إشعار toast -->
+<div id="toast"></div>
+<!-- شاشة التحميل -->
+<div id="loader"><div>⏳ جاري المعالجة...</div><span>الرجاء الانتظار</span></div>
+
+</body>
+</html>
